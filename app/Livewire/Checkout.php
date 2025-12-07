@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use App\Jobs\LowStockNotification;
 
 class Checkout extends Component
 {
@@ -70,7 +71,7 @@ class Checkout extends Component
 
                 // Düşük stok kontrolü - Job tetiklenecek (sonraki adımda)
                 if ($cartItem->product->isLowStock()) {
-                    // LowStockNotification Job dispatch edilecek
+                    LowStockNotification::dispatch($cartItem->product);
                 }
             }
 
